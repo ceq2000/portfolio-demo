@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valeria Montoya Kessler portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sample portfolio page for a fictional DevOps Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d4ed8'/><text x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='white'>VM</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --bg: #ffffff;
+  --soft: #f8fafc;
+  --accent: #1d4ed8;
+  --accent-dark: #1e3a8a;
+  --accent-soft: #dbeafe;
+  --amber-soft: #fef3c7;
+  --amber: #92400e;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 17px;
+  line-height: 1.6;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Masthead */
+.masthead {
+  color: #ffffff;
+  background:
+    linear-gradient(120deg, rgba(15, 23, 42, 0.94), rgba(29, 78, 216, 0.80)),
+    url('/img/code.jpg') center / cover no-repeat;
+}
+
+.nav {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 24px 64px;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.hero-heading {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero-sub {
+  max-width: 60ch;
+  margin: 20px 0 0;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.contact .btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.contact .btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-ghost {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.btn-ghost-dark {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats strong {
+  font-size: 1.4rem;
+}
+
+.stats span {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Sections */
+.section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 64px 24px 0;
+}
+
+.section h2 {
+  margin: 0 0 16px;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+}
+
+#about p {
+  max-width: 68ch;
+  color: var(--muted);
+}
+
+.section-lead {
+  max-width: 68ch;
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card,
+.project {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+
+.card h3,
+.project h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+}
+
+.card p,
+.project p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+}
+
+.project-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project .stack {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.project-link {
+  margin-top: auto;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: auto;
+}
+
+.project-links .project-link {
+  margin-top: 0;
+}
+
+.tag {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tag-live {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.tag-progress {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chips li {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  background: var(--soft);
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px solid var(--line);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 16px;
+  padding: 10px 0 10px 20px;
+}
+
+.timeline .when {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fine {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.contact {
+  margin-top: 64px;
+  padding: 48px 32px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  max-width: 1032px;
+}
+
+.contact p {
+  max-width: 60ch;
+  color: var(--ink);
+}
+
+.contact .cta-row {
+  margin-top: 20px;
+}
+
+/* Footer */
+#footer {
+  margin-top: 72px;
+  padding: 28px 16px;
+  text-align: center;
+  background-color: var(--ink);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+#footer p {
+  margin: 8px 0 0;
+}
+
+#footer a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.social {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.social > li {
+  display: inline-block;
+  margin: 0 10px;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .hero {
+    padding: 40px 16px 48px;
+  }
+
+  .section {
+    padding: 48px 16px 0;
+  }
+
+  .contact {
+    margin: 48px 16px 0;
+    padding: 32px 20px;
+  }
+
+  .stats {
+    gap: 24px;
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+
+/* Demo additions: sample banner, labs, theme and gutters */
+.demo-bar { background: #fef3c7; color: #78350f; font-size: 0.85rem; text-align: center; padding: 8px max(5vw, 16px); }
+.demo-bar strong { font-weight: 700; }
+.labs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 820px; }
+.labs li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 64px; gap: 16px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+.lab-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.lab-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.lab-score { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.toast.on { opacity: 1; }
+.project { background: var(--card); }
+.btn-ghost-dark { background: var(--card); }
+.card, .project, .chips li, .labs li { min-width: 0; }
+@media (max-width: 640px) { .labs li { grid-template-columns: minmax(0, 1fr) 64px; } .lab-bar { grid-column: 1 / -1; grid-row: 2; } }
+:root { --card: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #e2e8f0; --muted: #94a3b8; --line: #1e293b; --bg: #0b1120; --soft: #111827; --card: #0f172a; --accent: #93c5fd; --accent-soft: #1e293b; } :root:not([data-theme="light"]) .contact .btn-primary { color: #0b1120; } }
+:root[data-theme="dark"] { --ink: #e2e8f0; --muted: #94a3b8; --line: #1e293b; --bg: #0b1120; --soft: #111827; --card: #0f172a; --accent: #93c5fd; --accent-soft: #1e293b; }
+:root[data-theme="dark"] .contact .btn-primary { color: #0b1120; }
+.masthead .btn-primary { color: #0f172a; }
+#footer { background-color: #0f172a; }
+.eyebrow { color: #dbeafe; }
+
+</style>
+</head>
+<body>
+<div class="demo-bar"><a href="/" style="color:inherit;font-weight:700">← All samples</a> · <strong>Sample portfolio.</strong> Valeria Montoya Kessler, the employers, clients and links on this page are fictional.</div>
+<header class="masthead">
+  <nav class="nav">
+    <a class="nav-brand" href="#top">Valeria Montoya Kessler</a>
+    <ul class="nav-links"><li><a href="#build">What I build</a></li><li><a href="#projects">Projects</a></li><li><a href="#labs">Labs</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+  </nav>
+  <div class="hero" id="top">
+    <p class="eyebrow">DevOps Engineer · English / Español</p>
+    <h1 class="hero-heading">I make shipping software boring, in the best way.</h1>
+    <p class="hero-sub">CI/CD pipelines, infrastructure as code and observability for product teams that deploy every day. I turn hand-run releases into pipelines anyone on the team can trust, read and change, with rollbacks that take minutes instead of a war room.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#contact">Book a free 30-minute call</a><a class="btn btn-ghost" href="#projects">See the projects</a></div>
+    <ul class="stats"><li><strong>8 years</strong><span>platform and release work</span></li><li><strong>EN / ES</strong><span>US and Latin America</span></li><li><strong>UTC-5</strong><span>Bogotá, Colombia</span></li></ul>
+  </div>
+</header>
+<main>
+  <section class="section" id="about"><h2>About me</h2><p>I&#x27;m Valeria, a DevOps engineer who started as a backend developer and kept getting pulled into the deploy scripts. I&#x27;ve spent the last eight years building the paved road for engineering teams: pipelines, Kubernetes platforms and the dashboards that tell you something is wrong before your customers do.</p><p>I work in small, measurable steps. We start by timing your current path from commit to production, agree on the biggest bottleneck, and fix that first. Everything I build is code in your repository, documented, so your team owns it when I leave.</p></section>
+  <section class="section" id="build"><h2>What I build</h2><div class="cards"><article class="card"><h3>CI/CD pipelines</h3><p>GitHub Actions and GitLab CI pipelines with tests, security scans and preview environments on every pull request.</p></article><article class="card"><h3>Kubernetes platforms</h3><p>Clusters set up with Helm and Argo CD, autoscaling tuned to real traffic and a clear path from staging to production.</p></article><article class="card"><h3>Infrastructure as code</h3><p>Terraform modules for networks, databases and clusters, reviewed like any other code and applied from a pipeline.</p></article><article class="card"><h3>Observability and on-call</h3><p>Prometheus, Grafana and alert rules that page a person only when a customer is affected, plus runbooks for each alert.</p></article></div></section>
+  <section class="section" id="projects"><h2>Portfolio projects</h2><p class="section-lead">Documented builds with the code, a diagram and a write-up of the result. All client names are changed.</p><div class="projects"><article class="project"><div class="project-head"><h3>Zero-downtime deploys for a payments API</h3><span class="tag tag-live">Live</span></div>
+<p>Moved a payments team from a monthly maintenance window to blue/green deploys on Kubernetes. Argo CD syncs each release, health checks gate the traffic switch, and a failed check rolls back on its own. Deploys went from 2 hours to 11 minutes.</p><p class="stack">Kubernetes · Argo CD · Helm · GitHub Actions · Terraform</p><p class="project-links"><a class="project-link" href="#" data-demo>See the case study →</a><a class="project-link" href="#" data-demo>View on GitHub →</a></p></article><article class="project"><div class="project-head"><h3>Ephemeral preview environments</h3><span class="tag tag-live">Live</span></div>
+<p>Every pull request gets its own short-lived copy of the app with seeded test data and a shareable link, torn down on merge. Product and QA review real builds instead of screenshots.</p><p class="stack">GitHub Actions · Docker · Kubernetes namespaces · Postgres</p><p class="project-links"><a class="project-link" href="#" data-demo>See the live demo →</a><a class="project-link" href="#" data-demo>View on GitHub →</a></p></article><article class="project"><div class="project-head"><h3>Terraform module library</h3><span class="tag tag-live">Live</span></div>
+<p>Reusable, versioned Terraform modules for VPCs, managed databases and Kubernetes clusters, with automated tests and a plan preview posted on every pull request.</p><p class="stack">Terraform · Terratest · Atlantis · Go</p><p class="project-links"><a class="project-link" href="#" data-demo>View on GitHub →</a></p></article><article class="project"><div class="project-head"><h3>SLO dashboard and alerting kit</h3><span class="tag tag-live">Live</span></div>
+<p>Service level objectives defined as code, burn-rate alerts that cut noisy pages by about 70%, and Grafana boards generated for each service from one config file.</p><p class="stack">Prometheus · Grafana · Alertmanager · Sloth</p><p class="project-links"><a class="project-link" href="#" data-demo>See the live demo →</a><a class="project-link" href="#" data-demo>View on GitHub →</a></p></article><article class="project"><div class="project-head"><h3>Self-service developer portal</h3><span class="tag tag-progress">Prototype</span></div>
+<p>A Backstage portal where engineers create a new service from a template that already has its pipeline, dashboards and on-call rotation wired up. Next: cost reports per team.</p><p class="stack">Backstage · TypeScript · Kubernetes</p><p class="project-links"><a class="project-link" href="#" data-demo>See the prototype →</a></p></article></div></section>
+  <section class="section" id="labs"><h2>Verified hands-on labs</h2><p class="section-lead">Timed, hands-on labs completed in a real environment and scored on the result, not on multiple-choice answers.</p><ul class="labs"><li><span class="lab-name">Build a CI/CD pipeline with GitHub Actions</span><span class="lab-bar"><i style="width:96%"></i></span><span class="lab-score">96/100</span></li><li><span class="lab-name">Deploy and scale an app on Kubernetes</span><span class="lab-bar"><i style="width:92%"></i></span><span class="lab-score">92/100</span></li><li><span class="lab-name">Provision infrastructure with Terraform</span><span class="lab-bar"><i style="width:94%"></i></span><span class="lab-score">94/100</span></li><li><span class="lab-name">Troubleshoot a failing deployment</span><span class="lab-bar"><i style="width:89%"></i></span><span class="lab-score">89/100</span></li></ul></section>
+  <section class="section" id="toolbox"><h2>Toolbox</h2><ul class="chips"><li>Linux</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Argo CD</li><li>Terraform</li><li>GitHub Actions</li><li>GitLab CI</li><li>Prometheus</li><li>Grafana</li><li>Bash</li><li>Python</li><li>Go</li><li>AWS and GCP</li><li>Git and GitHub</li></ul></section>
+  <section class="section" id="experience"><h2>Experience highlights</h2><ul class="timeline"><li><span class="when">2023 – present</span><span class="what"><strong>Senior DevOps Engineer</strong>, Tidepool Payments: own the deploy platform for 40 engineers across 25 services</span></li><li><span class="when">2020 – 2023</span><span class="what"><strong>Site Reliability Engineer</strong>, Larkspur Freight: cut paging alerts by 70% and led the move from VMs to Kubernetes</span></li><li><span class="when">2018 – 2020</span><span class="what"><strong>DevOps Engineer</strong>, Quarry Lane Software: built the first CI/CD pipelines and Terraform modules for a SaaS product</span></li><li><span class="when">2016 – 2018</span><span class="what"><strong>Backend Developer</strong>, Brightmoor Retail: Node.js and Postgres services for an e-commerce checkout</span></li></ul><p class="fine">B.Sc., Systems Engineering, Universidad del Valle Andino · Certified Kubernetes Administrator</p></section>
+  <section class="section contact" id="contact"><h2>Let&#x27;s make your next release a non-event</h2><p>Tell me how code gets to production today. In 30 minutes we&#x27;ll know where the time goes and what to fix first.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#" data-demo>Book a free call</a><a class="btn btn-ghost-dark" href="#" data-demo>Hire me on Upwork</a><a class="btn btn-ghost-dark" href="#" data-demo>Follow on GitHub</a></div></section>
+</main>
+<footer id="footer"><ul class="social"><li><a href="#" data-demo>LinkedIn</a></li><li><a href="#" data-demo>Upwork</a></li><li><a href="#" data-demo>GitHub</a></li></ul><p>© 2026 Valeria Montoya Kessler · sample page</p></footer>
+<div class="toast" id="toast" role="status">Placeholder link in this sample portfolio</div>
+<script>{
+  const t = document.getElementById('toast'); let h;
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a[data-demo]'); if (!a) return;
+    ev.preventDefault(); t.classList.add('on'); clearTimeout(h); h = setTimeout(() => t.classList.remove('on'), 1800);
+  });
+}</script>
+</body>
+</html>

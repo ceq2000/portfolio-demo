@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andrés Quillén Ward portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sample portfolio page for a fictional Cybersecurity Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23be123c'/><text x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='white'>AQ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --bg: #ffffff;
+  --soft: #f8fafc;
+  --accent: #be123c;
+  --accent-dark: #881337;
+  --accent-soft: #ffe4e6;
+  --amber-soft: #fef3c7;
+  --amber: #92400e;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 17px;
+  line-height: 1.6;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Masthead */
+.masthead {
+  color: #ffffff;
+  background:
+    linear-gradient(120deg, rgba(15, 23, 42, 0.94), rgba(190, 18, 60, 0.80)),
+    url('/img/code.jpg') center / cover no-repeat;
+}
+
+.nav {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 24px 64px;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.hero-heading {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero-sub {
+  max-width: 60ch;
+  margin: 20px 0 0;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.contact .btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.contact .btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-ghost {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.btn-ghost-dark {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats strong {
+  font-size: 1.4rem;
+}
+
+.stats span {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Sections */
+.section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 64px 24px 0;
+}
+
+.section h2 {
+  margin: 0 0 16px;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+}
+
+#about p {
+  max-width: 68ch;
+  color: var(--muted);
+}
+
+.section-lead {
+  max-width: 68ch;
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card,
+.project {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+
+.card h3,
+.project h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+}
+
+.card p,
+.project p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+}
+
+.project-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project .stack {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.project-link {
+  margin-top: auto;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: auto;
+}
+
+.project-links .project-link {
+  margin-top: 0;
+}
+
+.tag {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tag-live {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.tag-progress {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chips li {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  background: var(--soft);
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px solid var(--line);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 16px;
+  padding: 10px 0 10px 20px;
+}
+
+.timeline .when {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fine {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.contact {
+  margin-top: 64px;
+  padding: 48px 32px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  max-width: 1032px;
+}
+
+.contact p {
+  max-width: 60ch;
+  color: var(--ink);
+}
+
+.contact .cta-row {
+  margin-top: 20px;
+}
+
+/* Footer */
+#footer {
+  margin-top: 72px;
+  padding: 28px 16px;
+  text-align: center;
+  background-color: var(--ink);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+#footer p {
+  margin: 8px 0 0;
+}
+
+#footer a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.social {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.social > li {
+  display: inline-block;
+  margin: 0 10px;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .hero {
+    padding: 40px 16px 48px;
+  }
+
+  .section {
+    padding: 48px 16px 0;
+  }
+
+  .contact {
+    margin: 48px 16px 0;
+    padding: 32px 20px;
+  }
+
+  .stats {
+    gap: 24px;
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+
+/* Demo additions: sample banner, labs, theme and gutters */
+.demo-bar { background: #fef3c7; color: #78350f; font-size: 0.85rem; text-align: center; padding: 8px max(5vw, 16px); }
+.demo-bar strong { font-weight: 700; }
+.labs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 820px; }
+.labs li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 64px; gap: 16px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+.lab-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.lab-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.lab-score { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.toast.on { opacity: 1; }
+.project { background: var(--card); }
+.btn-ghost-dark { background: var(--card); }
+.card, .project, .chips li, .labs li { min-width: 0; }
+@media (max-width: 640px) { .labs li { grid-template-columns: minmax(0, 1fr) 64px; } .lab-bar { grid-column: 1 / -1; grid-row: 2; } }
+:root { --card: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #e2e8f0; --muted: #94a3b8; --line: #1e293b; --bg: #0b1120; --soft: #111827; --card: #0f172a; --accent: #fda4af; --accent-soft: #1e293b; } :root:not([data-theme="light"]) .contact .btn-primary { color: #0b1120; } }
+:root[data-theme="dark"] { --ink: #e2e8f0; --muted: #94a3b8; --line: #1e293b; --bg: #0b1120; --soft: #111827; --card: #0f172a; --accent: #fda4af; --accent-soft: #1e293b; }
+:root[data-theme="dark"] .contact .btn-primary { color: #0b1120; }
+.masthead .btn-primary { color: #0f172a; }
+#footer { background-color: #0f172a; }
+.eyebrow { color: #ffe4e6; }
+
+</style>
+</head>
+<body>
+<div class="demo-bar"><a href="/" style="color:inherit;font-weight:700">← All samples</a> · <strong>Sample portfolio.</strong> Andrés Quillén Ward, the employers, clients and links on this page are fictional.</div>
+<header class="masthead">
+  <nav class="nav">
+    <a class="nav-brand" href="#top">Andrés Quillén Ward</a>
+    <ul class="nav-links"><li><a href="#build">What I build</a></li><li><a href="#projects">Projects</a></li><li><a href="#labs">Labs</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+  </nav>
+  <div class="hero" id="top">
+    <p class="eyebrow">Cybersecurity Engineer · English / Español</p>
+    <h1 class="hero-heading">I find the gaps before someone else does.</h1>
+    <p class="hero-sub">Detection engineering, cloud security and incident response for growing companies. I harden what you already run, write detections your team can tune, and leave you with playbooks that hold up at 3 a.m.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#contact">Book a free 30-minute call</a><a class="btn btn-ghost" href="#projects">See the projects</a></div>
+    <ul class="stats"><li><strong>7 years</strong><span>security operations</span></li><li><strong>EN / ES</strong><span>US and Latin America</span></li><li><strong>UTC-6</strong><span>Mexico City, Mexico</span></li></ul>
+  </div>
+</header>
+<main>
+  <section class="section" id="about"><h2>About me</h2><p>I&#x27;m Andrés, a security engineer who came up through a 24/7 security operations center. I&#x27;ve triaged thousands of alerts, led incident response for ransomware and phishing cases, and spent the last few years on the other side: building detections and hardening cloud accounts so those alerts never fire.</p><p>I start every engagement with a threat model, not a tool. We map what an attacker would actually go after, check what you can see today, and close the biggest gaps first. Findings come with the fix, not just a red score.</p></section>
+  <section class="section" id="build"><h2>What I build</h2><div class="cards"><article class="card"><h3>Detection engineering</h3><p>Sigma and SIEM rules mapped to MITRE ATT&amp;CK, tested against real attack data and tuned so analysts trust the alerts.</p></article><article class="card"><h3>Cloud security posture</h3><p>Least-privilege IAM, logging everywhere it matters, and guardrails that block risky changes before they reach production.</p></article><article class="card"><h3>Incident response</h3><p>Playbooks, tabletop exercises and hands-on response, with a written timeline and lessons learned after each case.</p></article><article class="card"><h3>Application security</h3><p>Secret scanning, dependency checks and threat modeling built into the pipeline, so developers fix issues while the code is fresh.</p></article></div></section>
+  <section class="section" id="projects"><h2>Portfolio projects</h2><p class="section-lead">Documented builds with the code, sample data and a write-up. All client names and logs are fictional or anonymized.</p><div class="projects"><article class="project"><div class="project-head"><h3>Detection rules mapped to MITRE ATT&amp;CK</h3><span class="tag tag-live">Live</span></div>
+<p>A library of 60+ Sigma detections for credential theft, lateral movement and data exfiltration, each with a test case replayed from attack simulations and a coverage map by tactic.</p><p class="stack">Sigma · Elastic SIEM · Atomic Red Team · Python</p><p class="project-links"><a class="project-link" href="#" data-demo>See the coverage map →</a><a class="project-link" href="#" data-demo>View on GitHub →</a></p></article><article class="project"><div class="project-head"><h3>Phishing triage automation</h3><span class="tag tag-live">Live</span></div>
+<p>Reported emails are parsed, links and attachments detonated in a sandbox, and a verdict posted to the SOC channel in under two minutes. Analysts approve every block.</p><p class="stack">Python · VirusTotal API · Slack · TheHive</p><p class="project-links"><a class="project-link" href="#" data-demo>View on GitHub →</a></p></article><article class="project"><div class="project-head"><h3>AWS security baseline</h3><span class="tag tag-live">Live</span></div>
+<p>Terraform that turns on CloudTrail, GuardDuty and Security Hub across every account, enforces MFA and blocks public storage buckets, with a weekly findings report.</p><p class="stack">AWS · Terraform · Security Hub · GuardDuty</p><p class="project-links"><a class="project-link" href="#" data-demo>View on GitHub →</a></p></article><article class="project"><div class="project-head"><h3>Incident response playbooks</h3><span class="tag tag-live">Live</span></div>
+<p>Step-by-step playbooks for ransomware, business email compromise and leaked credentials, with a tabletop exercise kit and a post-incident report template.</p><p class="stack">NIST 800-61 · Markdown · Tabletop kit</p><p class="project-links"><a class="project-link" href="#" data-demo>Read the playbooks →</a></p></article><article class="project"><div class="project-head"><h3>Home lab: attack and detect</h3><span class="tag tag-progress">Prototype</span></div>
+<p>A small Active Directory lab where each attack technique is run and then caught, written up as a series of short walkthroughs. Next: cloud attack paths.</p><p class="stack">Active Directory · Wazuh · Kali Linux · Proxmox</p><p class="project-links"><a class="project-link" href="#" data-demo>See the walkthroughs →</a></p></article></div></section>
+  <section class="section" id="labs"><h2>Verified hands-on labs</h2><p class="section-lead">Timed, hands-on labs completed in a real environment and scored on the result, not on multiple-choice answers.</p><ul class="labs"><li><span class="lab-name">Investigate a phishing incident</span><span class="lab-bar"><i style="width:95%"></i></span><span class="lab-score">95/100</span></li><li><span class="lab-name">Write SIEM detections for lateral movement</span><span class="lab-bar"><i style="width:91%"></i></span><span class="lab-score">91/100</span></li><li><span class="lab-name">Harden an AWS account</span><span class="lab-bar"><i style="width:93%"></i></span><span class="lab-score">93/100</span></li><li><span class="lab-name">Analyze a malicious PowerShell script</span><span class="lab-bar"><i style="width:88%"></i></span><span class="lab-score">88/100</span></li></ul></section>
+  <section class="section" id="toolbox"><h2>Toolbox</h2><ul class="chips"><li>SIEM (Elastic, Splunk)</li><li>Sigma</li><li>Wazuh</li><li>MITRE ATT&amp;CK</li><li>AWS security services</li><li>IAM</li><li>Terraform</li><li>Python</li><li>PowerShell</li><li>Wireshark</li><li>Burp Suite</li><li>Kali Linux</li><li>Threat modeling</li><li>Incident response</li><li>NIST CSF</li></ul></section>
+  <section class="section" id="experience"><h2>Experience highlights</h2><ul class="timeline"><li><span class="when">2023 – present</span><span class="what"><strong>Security Engineer</strong>, Cobalt Ridge Health: built the detection program and cloud guardrails for a healthcare SaaS</span></li><li><span class="when">2021 – 2023</span><span class="what"><strong>Incident Responder</strong>, Halvorsen Analytics: led response on 30+ incidents and wrote the company playbooks</span></li><li><span class="when">2019 – 2021</span><span class="what"><strong>SOC Analyst II</strong>, Sentrylane Managed Security: triaged alerts for 50 clients and automated the top phishing checks</span></li><li><span class="when">2017 – 2019</span><span class="what"><strong>IT Support and Network Technician</strong>, Brightmoor Retail: firewall changes, endpoint management and user access</span></li></ul><p class="fine">B.Sc., Computer Engineering, Instituto Tecnológico del Altiplano · CompTIA Security+</p></section>
+  <section class="section contact" id="contact"><h2>Let&#x27;s find your biggest gap first</h2><p>Tell me what you run and what keeps you up at night. In 30 minutes we&#x27;ll know where an attacker would start and what to fix first.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#" data-demo>Book a free call</a><a class="btn btn-ghost-dark" href="#" data-demo>Hire me on Upwork</a><a class="btn btn-ghost-dark" href="#" data-demo>Follow on GitHub</a></div></section>
+</main>
+<footer id="footer"><ul class="social"><li><a href="#" data-demo>LinkedIn</a></li><li><a href="#" data-demo>Upwork</a></li><li><a href="#" data-demo>GitHub</a></li></ul><p>© 2026 Andrés Quillén Ward · sample page</p></footer>
+<div class="toast" id="toast" role="status">Placeholder link in this sample portfolio</div>
+<script>{
+  const t = document.getElementById('toast'); let h;
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a[data-demo]'); if (!a) return;
+    ev.preventDefault(); t.classList.add('on'); clearTimeout(h); h = setTimeout(() => t.classList.remove('on'), 1800);
+  });
+}</script>
+</body>
+</html>

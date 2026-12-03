@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Camila Ferrán Holt portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sample portfolio page for a fictional AWS Cloud Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23c2410c'/><text x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='white'>CF</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --bg: #ffffff;
+  --soft: #f8fafc;
+  --accent: #c2410c;
+  --accent-dark: #9a3412;
+  --accent-soft: #ffedd5;
+  --amber-soft: #fef3c7;
+  --amber: #92400e;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 17px;
+  line-height: 1.6;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Masthead */
+.masthead {
+  color: #ffffff;
+  background:
+    linear-gradient(120deg, rgba(15, 23, 42, 0.94), rgba(194, 65, 12, 0.80)),
+    url('/img/code.jpg') center / cover no-repeat;
+}
+
+.nav {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 24px 64px;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.hero-heading {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero-sub {
+  max-width: 60ch;
+  margin: 20px 0 0;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.contact .btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.contact .btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-ghost {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.btn-ghost-dark {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats strong {
+  font-size: 1.4rem;
+}
+
+.stats span {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Sections */
+.section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 64px 24px 0;
+}
+
+.section h2 {
+  margin: 0 0 16px;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+}
+
+#about p {
+  max-width: 68ch;
+  color: var(--muted);
+}
+
+.section-lead {
+  max-width: 68ch;
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card,
+.project {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+
+.card h3,
+.project h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+}
+
+.card p,
+.project p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+}
+
+.project-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project .stack {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.project-link {
+  margin-top: auto;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: auto;
+}
+
+.project-links .project-link {
+  margin-top: 0;
+}
+
+.tag {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tag-live {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.tag-progress {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chips li {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  background: var(--soft);
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px solid var(--line);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 16px;
+  padding: 10px 0 10px 20px;
+}
+
+.timeline .when {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fine {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.contact {
+  margin-top: 64px;
+  padding: 48px 32px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  max-width: 1032px;
+}
+
+.contact p {
+  max-width: 60ch;
+  color: var(--ink);
+}
+
+.contact .cta-row {
+  margin-top: 20px;
+}
+
+/* Footer */
+#footer {
+  margin-top: 72px;
+  padding: 28px 16px;
+  text-align: center;
+  background-color: var(--ink);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+#footer p {
+  margin: 8px 0 0;
+}
+
+#footer a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.social {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.social > li {
+  display: inline-block;
+  margin: 0 10px;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .hero {
+    padding: 40px 16px 48px;
+  }
+
+  .section {
+    padding: 48px 16px 0;
+  }
+
+  .contact {
+    margin: 48px 16px 0;
+    padding: 32px 20px;
+  }
+
+  .stats {
+    gap: 24px;
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+
+/* Demo additions: sample banner, labs, theme and gutters */
+.demo-bar { background: #fef3c7; color: #78350f; font-size: 0.85rem; text-align: center; padding: 8px max(5vw, 16px); }
+.demo-bar strong { font-weight: 700; }
+.labs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 820px; }
+.labs li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 64px; gap: 16px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+.lab-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.lab-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.lab-score { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.toast.on { opacity: 1; }
+.project { background: var(--card); }
+.btn-ghost-dark { background: var(--card); }
+.card, .project, .chips li, .labs li { min-width: 0; }
+@media (max-width: 640px) { .labs li { grid-template-columns: minmax(0, 1fr) 64px; } .lab-bar { grid-column: 1 / -1; grid-row: 2; } }
+:root { --card: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #e2e8f0; --muted: #94a3b8; --line: #1e293b; --bg: #0b1120; --soft: #111827; --card: #0f172a; --accent: #fdba74; --accent-soft: #1e293b; } :root:not([data-theme="light"]) .contact .btn-primary { color: #0b1120; } }
+:root[data-theme="dark"] { --ink: #e2e8f0; --muted: #94a3b8; --line: #1e293b; --bg: #0b1120; --soft: #111827; --card: #0f172a; --accent: #fdba74; --accent-soft: #1e293b; }
+:root[data-theme="dark"] .contact .btn-primary { color: #0b1120; }
+.masthead .btn-primary { color: #0f172a; }
+#footer { background-color: #0f172a; }
+.eyebrow { color: #ffedd5; }
+
+</style>
+</head>
+<body>
+<div class="demo-bar"><a href="/" style="color:inherit;font-weight:700">← All samples</a> · <strong>Sample portfolio.</strong> Camila Ferrán Holt, the employers, clients and links on this page are fictional.</div>
+<header class="masthead">
+  <nav class="nav">
+    <a class="nav-brand" href="#top">Camila Ferrán Holt</a>
+    <ul class="nav-links"><li><a href="#build">What I build</a></li><li><a href="#projects">Projects</a></li><li><a href="#labs">Labs</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+  </nav>
+  <div class="hero" id="top">
+    <p class="eyebrow">AWS Cloud Engineer · English / Español</p>
+    <h1 class="hero-heading">I build AWS setups that stay fast, safe and affordable.</h1>
+    <p class="hero-sub">Cloud architecture, migrations and cost control on AWS. I design accounts, networks and serverless apps that scale with your traffic, cost what you expect, and come with the diagrams and code your team needs to run them.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#contact">Book a free 30-minute call</a><a class="btn btn-ghost" href="#projects">See the projects</a></div>
+    <ul class="stats"><li><strong>6 years</strong><span>building on AWS</span></li><li><strong>EN / ES</strong><span>US and Latin America</span></li><li><strong>UTC-3</strong><span>Santiago, Chile</span></li></ul>
+  </div>
+</header>
+<main>
+  <section class="section" id="about"><h2>About me</h2><p>I&#x27;m Camila, a cloud engineer who has spent six years designing and migrating workloads on AWS, from single-account startups to multi-account landing zones. I like the part where a messy, expensive setup becomes something simple you can draw on one page.</p><p>Every project starts with a review against the AWS Well-Architected pillars and a look at last month&#x27;s bill. We agree on the target, then move in small steps with infrastructure as code, so every change is reviewed and can be rolled back.</p></section>
+  <section class="section" id="build"><h2>What I build</h2><div class="cards"><article class="card"><h3>Landing zones and accounts</h3><p>Multi-account setups with AWS Organizations, single sign-on, guardrails and centralized logging from day one.</p></article><article class="card"><h3>Migrations</h3><p>Lift-and-improve moves from on-premises or other clouds to EC2, RDS and containers, planned wave by wave with a tested rollback.</p></article><article class="card"><h3>Serverless apps</h3><p>APIs and data pipelines on Lambda, API Gateway, DynamoDB and Step Functions that cost nothing when nobody uses them.</p></article><article class="card"><h3>Cost optimization</h3><p>Right-sizing, Savings Plans, storage lifecycle rules and a monthly cost report your finance team can read.</p></article></div></section>
+  <section class="section" id="projects"><h2>Portfolio projects</h2><p class="section-lead">Documented builds with architecture diagrams, the code and a write-up of the result. All client names are changed.</p><div class="projects"><article class="project"><div class="project-head"><h3>Multi-account landing zone</h3><span class="tag tag-live">Live</span></div>
+<p>An AWS Organizations setup with separate accounts for production, staging and security, IAM Identity Center sign-in, service control policies and logs collected in one place. Built with CDK.</p><p class="stack">AWS CDK · Organizations · IAM Identity Center · CloudTrail</p><p class="project-links"><a class="project-link" href="#" data-demo>See the architecture →</a><a class="project-link" href="#" data-demo>View on GitHub →</a></p></article><article class="project"><div class="project-head"><h3>Serverless order-processing API</h3><span class="tag tag-live">Live</span></div>
+<p>An event-driven API that takes orders, validates payment and updates stock across services, with retries and a dead-letter queue. Handles traffic spikes 20x the daily average.</p><p class="stack">Lambda · API Gateway · DynamoDB · EventBridge · Step Functions</p><p class="project-links"><a class="project-link" href="#" data-demo>See the live demo →</a><a class="project-link" href="#" data-demo>View on GitHub →</a></p></article><article class="project"><div class="project-head"><h3>On-premises to AWS migration</h3><span class="tag tag-live">Live</span></div>
+<p>Moved a logistics company&#x27;s order system and 2 TB Postgres database to ECS and RDS in three waves with under 15 minutes of downtime per wave.</p><p class="stack">ECS Fargate · RDS · DMS · Terraform</p><p class="project-links"><a class="project-link" href="#" data-demo>Read the case study →</a></p></article><article class="project"><div class="project-head"><h3>Monthly AWS cost report</h3><span class="tag tag-live">Live</span></div>
+<p>A scheduled job that reads Cost Explorer, flags spend spikes and idle resources, and posts a plain-language summary. It found 31% in savings on the first run.</p><p class="stack">Python · Cost Explorer API · Lambda · Slack</p><p class="project-links"><a class="project-link" href="#" data-demo>View on GitHub →</a></p></article><article class="project"><div class="project-head"><h3>Static site with global CDN</h3><span class="tag tag-progress">Prototype</span></div>
+<p>A template for marketing sites on S3 and CloudFront with HTTPS, preview deploys and cache rules, deployed from a pipeline. Next: edge functions for A/B tests.</p><p class="stack">S3 · CloudFront · Route 53 · GitHub Actions</p><p class="project-links"><a class="project-link" href="#" data-demo>See the prototype →</a></p></article></div></section>
+  <section class="section" id="labs"><h2>Verified hands-on labs</h2><p class="section-lead">Timed, hands-on labs completed in a real environment and scored on the result, not on multiple-choice answers.</p><ul class="labs"><li><span class="lab-name">Design a highly available web app on AWS</span><span class="lab-bar"><i style="width:94%"></i></span><span class="lab-score">94/100</span></li><li><span class="lab-name">Build a serverless API with Lambda</span><span class="lab-bar"><i style="width:97%"></i></span><span class="lab-score">97/100</span></li><li><span class="lab-name">Secure an S3 bucket and IAM roles</span><span class="lab-bar"><i style="width:92%"></i></span><span class="lab-score">92/100</span></li><li><span class="lab-name">Cut costs on an over-provisioned account</span><span class="lab-bar"><i style="width:90%"></i></span><span class="lab-score">90/100</span></li></ul></section>
+  <section class="section" id="toolbox"><h2>Toolbox</h2><ul class="chips"><li>EC2</li><li>S3</li><li>VPC</li><li>IAM</li><li>Lambda</li><li>API Gateway</li><li>DynamoDB</li><li>RDS</li><li>ECS and Fargate</li><li>CloudFront</li><li>CloudWatch</li><li>AWS CDK</li><li>Terraform</li><li>Python</li><li>TypeScript</li></ul></section>
+  <section class="section" id="experience"><h2>Experience highlights</h2><ul class="timeline"><li><span class="when">2023 – present</span><span class="what"><strong>Cloud Engineer</strong>, Larkspur Freight: run the AWS platform for 12 accounts and cut the monthly bill by 28%</span></li><li><span class="when">2021 – 2023</span><span class="what"><strong>Cloud Engineer</strong>, Quarry Lane Software: led the move from a single account to a multi-account landing zone</span></li><li><span class="when">2020 – 2021</span><span class="what"><strong>Junior Cloud Engineer</strong>, Nimbuscraft Consulting: built serverless APIs and migration runbooks for client projects</span></li><li><span class="when">2018 – 2020</span><span class="what"><strong>Systems Administrator</strong>, Cobalt Ridge Health: managed Linux servers and backups before the move to the cloud</span></li></ul><p class="fine">B.Sc., Computer Science, Universidad Austral del Pacífico · AWS Certified Solutions Architect – Associate</p></section>
+  <section class="section contact" id="contact"><h2>Let&#x27;s make your AWS bill make sense</h2><p>Tell me what you run on AWS today, or want to. In 30 minutes we&#x27;ll know what to keep, what to change and what it should cost.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#" data-demo>Book a free call</a><a class="btn btn-ghost-dark" href="#" data-demo>Hire me on Upwork</a><a class="btn btn-ghost-dark" href="#" data-demo>Follow on GitHub</a></div></section>
+</main>
+<footer id="footer"><ul class="social"><li><a href="#" data-demo>LinkedIn</a></li><li><a href="#" data-demo>Upwork</a></li><li><a href="#" data-demo>GitHub</a></li></ul><p>© 2026 Camila Ferrán Holt · sample page</p></footer>
+<div class="toast" id="toast" role="status">Placeholder link in this sample portfolio</div>
+<script>{
+  const t = document.getElementById('toast'); let h;
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a[data-demo]'); if (!a) return;
+    ev.preventDefault(); t.classList.add('on'); clearTimeout(h); h = setTimeout(() => t.classList.remove('on'), 1800);
+  });
+}</script>
+</body>
+</html>
